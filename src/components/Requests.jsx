@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { addRequests } from "../slice/requestSlice";
+import { addRequests, removeRequest } from "../slice/requestSlice";
 
 function Requests() {
     const dispatch = useDispatch()
@@ -16,7 +16,7 @@ function Requests() {
                 }
             );
 
-            dispatch(addRequests(res?.data?.data))
+            dispatch(addRequests(res?.data?.data || []))
             console.log(res.data.data);
         } catch (err) {
             console.log("Error fetching requests:", err.message);
@@ -25,9 +25,10 @@ function Requests() {
 
     const reviewRequest = async (status , _id) =>{
         try{
-            const res = axios.post(BASE_URL + '/request/review/' + status +'/'+ _id , {} ,{
+            const res = await axios.post(BASE_URL + '/request/review/' + status +'/'+ _id , {} ,{
                 withCredentials : true,
             })
+            dispatch(removeRequest(_id))
         }catch(err){
             console.log(err.message)
         }

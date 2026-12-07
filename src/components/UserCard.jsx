@@ -1,8 +1,24 @@
-
+import axios from "axios"
+import { BASE_URL } from '../utils/constants'
+import { useDispatch } from "react-redux"
+import { removeFeed } from "../slice/feedSlice"
 
 export default function UserCard({user}) {
-    const {firstName , lastName , bio , gender , photoUrl} = user
-    console.log(user)
+    const dispatch = useDispatch()
+    const {_id, firstName , lastName , bio , gender , photoUrl} = user
+    const handleSendRequest = async (status , userId) =>{
+        try{
+            const res = await axios.post(BASE_URL + '/request/send/' + status +'/'+ userId , {}, {
+                withCredentials: true,
+            })
+            dispatch(removeFeed(_id))
+
+        }catch(err){
+            console.log(err.message)
+        }
+    }
+
+
   return (
     <section className="userCard-wrapper  flex justify-center pt-18">
         <div className="card  w-96 bg-base-300 shadow-sm px-4 py-4">
@@ -16,8 +32,8 @@ export default function UserCard({user}) {
                 <p>{bio}</p>
                 <span>Gender : {gender}</span>
                 <div className="card-actions justify-center mt-4">
-                <button className="btn btn-primary">ignore</button>
-                <button className="btn btn-secondary">intrested</button>
+                <button onClick={()=> handleSendRequest('ignored' , _id)} className="btn btn-primary">ignore</button>
+                <button onClick={()=> handleSendRequest('interested' , _id)} className="btn btn-secondary">intrested</button>
                 </div>
             </div>
             </div>

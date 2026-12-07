@@ -24,6 +24,13 @@ export default function Feed() {
     useEffect(()=>{
         fetchData()
     }, [])
+
+    
+if (!user) return null;
+
+if (user.length === 0) {
+  return <h1 className="text-center mt-10">No More User In Feed</h1>;
+}
   return (
     <section className='feed-wrapper'>
         {
