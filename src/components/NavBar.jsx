@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, NavLink, useNavigate } from "react-router-dom"
 import { removeUser } from "../slice/userSlice"
 import axios from "axios"
 import { BASE_URL } from "../utils/constants"
@@ -22,9 +22,9 @@ export default function NavBar() {
     <section className="nav-wrapper bg-base-300 shadow-sm px-4">
      <div className="navbar">
         <div className="flex-1">
-            <a className="logo">
+            <Link to="/" className="logo">
                 <img src="/dev-tinder.png" alt="DevTinder" width=' 60px' />
-            </a>
+            </Link>
         </div>
         {user && <div className="flex gap-2">
             <div className="dropdown dropdown-end">
@@ -41,6 +41,8 @@ export default function NavBar() {
                     tabIndex={-1}
                     className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                     <li><Link to="/profile">Profile</Link></li>
+                    <li><Link to="/connections">Connections</Link></li>
+                    <li><Link to="/requests">Requests</Link></li>
                     <li><a onClick={logoutHandler}>Logout</a></li>
                 </ul>
                 </div>

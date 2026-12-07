@@ -15,9 +15,11 @@ function Body() {
             const res = await axios.get(BASE_URL + '/profile/view'  ,{ withCredentials: true });
             dispatch(addUser(res.data))
         }catch(err){
-            if(err.response?.status === 401){
-              naviagte('/login')
-            }
+            const status = err.response?.status
+    if(status === 401 || status === 400){
+      naviagte('/login')
+    }
+
             console.log(err)
             console.log(err.response?.data)
         }
