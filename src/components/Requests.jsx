@@ -72,7 +72,8 @@ function Requests() {
                                     <div className="avatar shrink-0">
                                         <div className="w-20 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
                                             <img
-                                                src={request?.fromUserId?.photoUrl}
+                                                src={request?.fromUserId?.photoUrl || "/userProfile.png"}
+                                                onError={(e) => (e.currentTarget.src = "/userProfile.png")}
                                                 alt={request?.fromUserId?.firstName}
                                             />
                                         </div>

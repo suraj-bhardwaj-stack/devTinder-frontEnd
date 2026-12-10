@@ -39,6 +39,13 @@ function Connections() {
                     </p>
                 </div>
 
+                {/* Empty state */}
+                {user && user.length === 0 && (
+                    <div className="alert alert-info justify-center">
+                        No connections yet.
+                    </div>
+                )}
+
                 {/* Cards */}
                 <div className="main-connection">
                     {user?.map((connection) => (
@@ -52,7 +59,8 @@ function Connections() {
                                 <div className="avatar shrink-0">
                                     <div className="w-28 rounded-full ring ring-primary ring-offset-2 ring-offset-base-100">
                                         <img
-                                            src={connection?.photoUrl}
+                                            src={connection?.photoUrl || "/userProfile.png"}
+                                            onError={(e) => (e.currentTarget.src = "/userProfile.png")}
                                             alt={connection?.firstName}
                                         />
                                     </div>

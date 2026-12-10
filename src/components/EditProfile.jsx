@@ -69,7 +69,7 @@ export default function EditProfile({user}) {
                   </select>
                 </fieldset>
                 <div className="card-actions justify-center">
-                    {error}
+                    {error && <p className="text-red-500">{error}</p>}
                     <button onClick={updateProfile} className="btn btn-primary">Update Profile</button>
                 </div>
             </div>
@@ -79,8 +79,9 @@ export default function EditProfile({user}) {
             <div className="card  w-96 bg-base-300 shadow-sm px-4 py-4">
                 <figure>
                     <img className="w-50"
-                    src={photoUrl}
-                    alt="Shoes" />
+                    src={photoUrl || "/userProfile.png"}
+                    onError={(e) => (e.currentTarget.src = "/userProfile.png")}
+                    alt="Profile" />
                 </figure>
                 <div className="card-body">
                     <h2 className="card-title">{`${firstName}  ${lastName}`}</h2>
